@@ -1,1 +1,129 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vow &amp; Co. | Wedding Planning</title>
+  <meta name="description" content="Explore wedding celebrations, from a Filipino veil and cord ceremony to a garden reception. Plan a discovery call with Vow &amp; Co.">
+  <meta name="theme-color" content="#293315">
+  <meta property="og:image" content="https://unike0dd.github.io/wet-inn/images/garden.jpg">
+  <link rel="preload" as="image" href="images/garden.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<main>
+  <section id="gallery" aria-label="Wedding gallery" aria-roledescription="carousel" tabindex="0">
+    <div class="track">
+      <div class="frame" style="--focus:81%;background:url(images/garden-small.jpg) var(--focus) center/cover" aria-hidden="false">
+        <img src="images/garden.jpg" fetchpriority="high" alt="Newlyweds laugh together as the sun catches the bride’s veil in a cypress garden." draggable="false">
+      </div>
+      <div class="frame" style="--focus:76%;background:url(images/filipino-small.jpg) var(--focus) center/cover" aria-hidden="true">
+        <img data-src="images/filipino.jpg" loading="lazy" alt="A Filipino couple wearing a ceremonial veil and cord, the groom in an embroidered barong Tagalog." draggable="false">
+      </div>
+      <div class="frame" style="--focus:89%;background:url(images/dinner-small.jpg) var(--focus) center/cover" aria-hidden="true">
+        <img data-src="images/dinner.jpg" loading="lazy" alt="The newlyweds join friends at a candlelit table in the garden." draggable="false">
+      </div>
+      <div class="frame" style="--focus:84%;background:url(images/ceremony-small.jpg) var(--focus) center/cover" aria-hidden="true">
+        <img data-src="images/ceremony.jpg" loading="lazy" alt="A rose-covered stone arch at the end of a sunlit aisle." draggable="false">
+      </div>
+      <div class="frame" style="--focus:78%;background:url(images/veil-small.jpg) var(--focus) center/cover" aria-hidden="true">
+        <img data-src="images/veil.jpg" loading="lazy" alt="A long veil catches the evening light as the bride looks across the hills." draggable="false">
+      </div>
+      <div class="frame" style="--focus:83%;background:url(images/dance-small.jpg) var(--focus) center/cover" aria-hidden="true">
+        <img data-src="images/dance.jpg" loading="lazy" alt="The couple share their first dance under strings of lights." draggable="false">
+      </div>
+    </div>
+    <header>
+      <a class="logo" href="#gallery">Vow &amp; Co.</a>
+      <nav aria-label="Main">
+        <a href="#gallery" id="explore">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="talk" href="#contact">Let’s talk <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </nav>
+    </header>
+    <div class="intro">
+      <h1>Your day,<br><em>your way.</em></h1>
+      <p>Wedding planning, thoughtfully tailored to you.</p>
+      <a class="pill" href="#contact">Plan a discovery call <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="controls">
+      <div class="directions">
+        <button type="button" id="prev" aria-label="Previous photograph"><i aria-hidden="true" class="bi bi-arrow-left"></i><span class="backup">Prev</span></button>
+        <button type="button" id="next" aria-label="Next photograph"><i aria-hidden="true" class="bi bi-arrow-right"></i><span class="backup">Next</span></button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <span id="counter">01 / 06</span>
+          <em id="moment">Golden hour in the garden</em>
+        </div>
+      </div>
+      <div class="previews" role="group" aria-label="Choose a wedding moment">
+        <button type="button" data-name="garden" aria-label="Golden hour in the garden" aria-pressed="true" title="Golden hour in the garden">
+          <img loading="lazy" src="images/garden-small.jpg" alt="" style="object-position:81% center">
+        </button>
+        <button type="button" data-name="filipino" aria-label="A Filipino wedding · Veil and cord" aria-pressed="false" title="A Filipino wedding · Veil and cord">
+          <img loading="lazy" src="images/filipino-small.jpg" alt="" style="object-position:76% center">
+        </button>
+        <button type="button" data-name="dinner" aria-label="Dinner beneath the lights" aria-pressed="false" title="Dinner beneath the lights">
+          <img loading="lazy" src="images/dinner-small.jpg" alt="" style="object-position:89% center">
+        </button>
+        <button type="button" data-name="ceremony" aria-label="Before the vows" aria-pressed="false" title="Before the vows">
+          <img loading="lazy" src="images/ceremony-small.jpg" alt="" style="object-position:84% center">
+        </button>
+        <button type="button" data-name="veil" aria-label="A quiet moment in the hills" aria-pressed="false" title="A quiet moment in the hills">
+          <img loading="lazy" src="images/veil-small.jpg" alt="" style="object-position:78% center">
+        </button>
+        <button type="button" data-name="dance" aria-label="The first dance" aria-pressed="false" title="The first dance">
+          <img loading="lazy" src="images/dance-small.jpg" alt="" style="object-position:83% center">
+        </button>
+      </div>
+    </div>
+  </section>
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="invitation">
+      <img src="images/olive.jpg" alt="" loading="lazy" width="443" height="221">
+      <h2 id="contact-title">Tell us<br>about <em>you.</em></h2>
+      <p>Request a discovery call to share your plans, ideas and what matters most for your wedding.</p>
+    </div>
+    <form id="inquiry" method="post">
+      <label>Name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+      <label><span>Wedding date <em>(optional)</em></span><input type="date" name="wedding"></label>
+      <label>Preferred call date<input type="date" name="date" required></label>
+      <label class="wide">Preferred call time <input type="time" name="time" required aria-describedby="zone"></label>
+      <small class="wide" id="zone"></small>
+      <label class="wide">Message<textarea name="message" rows="3" maxlength="1200"></textarea></label>
+      <div class="wide">
+        <button type="submit" class="pill" disabled>Request a call</button>
+        <p class="note" id="note">Prepare a request to share with your planner. No appointment is booked here.</p>
+        <noscript>Please enable JavaScript to prepare your request.</noscript>
+      </div>
+    </form>
+  </section>
+</main>
+<footer>
+  <a class="logo" href="#gallery">Vow &amp; Co.</a>
+  <nav aria-label="Social links">
+    <a id="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span class="backup">WhatsApp</span></a>
+    <a id="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i><span class="backup">Facebook</span></a>
+    <a id="x" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="bi bi-twitter-x" aria-hidden="true"></i><span class="backup">X</span></a>
+    <a id="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i><span class="backup">Instagram</span></a>
+  </nav>
+  <span id="social-status" role="status"></span>
+</footer>
+<dialog aria-labelledby="review-title">
+  <h2 id="review-title">Your call request</h2>
+  <p id="instructions">Choose a planner in your messaging app or copy the details below. Nothing has been sent yet.</p>
+  <textarea readonly aria-label="Your request" rows="8"></textarea>
+  <div class="actions">
+    <button class="pill" id="share">Share request</button>
+    <button id="copy">Copy details</button>
+    <button id="close">Close</button>
+  </div>
+  <p role="status" id="feedback"></p>
+</dialog>
+</body>
+</html>
