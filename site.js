@@ -6,7 +6,8 @@ const $ = selector => document.querySelector(selector);
 const gallery = $('#gallery');
 const track = $('.track');
 const slides = [...track.children];
-const buttons = [...$('.previews').children];
+const previews = $('.previews');
+const buttons = [...previews.children];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let active = 0;
 let target = null;
@@ -39,6 +40,16 @@ function display(index) {
     button.setAttribute('aria-pressed', i === index);
     slides[i].setAttribute('aria-hidden', i !== index);
   });
+  // Only move the thumbnail strip, so the form and page keep their scroll position.
+  const selected = buttons[index];
+  const left = selected.offsetLeft;
+  const right = left + selected.offsetWidth;
+  if (left < previews.scrollLeft || right > previews.scrollLeft + previews.clientWidth) {
+    previews.scrollTo({
+      left: left + (selected.offsetWidth - previews.clientWidth) / 2,
+      behavior: motion.matches ? 'instant' : 'smooth'
+    });
+  }
   $('#counter').textContent = String(index + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
   $('#moment').textContent = buttons[index].getAttribute('aria-label');
 }
@@ -96,7 +107,9 @@ track.addEventListener('lostpointercapture', e => {
   go(i);
 });
 function route() {
-  const i = buttons.findIndex(btn => btn.dataset.name === location.hash.slice(1));
+  const aliases = { dinner: 'toast', ceremony: 'vows', veil: 'sampaguita', dance: 'lanterns' };
+  const name = location.hash.slice(1);
+  const i = buttons.findIndex(btn => btn.dataset.name === (aliases[name] || name));
   if (i >= 0) {
     go(i, true);
     gallery.scrollIntoView({behavior:'instant'});
